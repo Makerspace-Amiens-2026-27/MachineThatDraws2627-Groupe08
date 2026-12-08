@@ -1,0 +1,55 @@
+---
+layout: default
+title: "2026-12-04 : Installation de GRBL et paramétrage des moteurs"
+parent: Auguste_Dartoy
+grand_parent: Journal de bord
+---
+
+# 2026-12-04 : Installation de GRBL et paramétrage des moteurs
+
+**Séance :** planifiée · **Durée :** 3 h
+
+## Fait
+
+- Installation de **GRBL-servo** sur la carte Arduino afin de gérer les déplacements des moteurs ainsi que le pilotage d'un servomoteur.
+- Utilisation du projet [GRBL-servo – GitHub](https://github.com/vankesteren/grbl-servo) comme référence pour la partie logicielle.
+- Configuration des drivers des moteurs par le réglage de leur tension de référence (Vref), permettant de contrôler le courant envoyé aux moteurs.
+- Identification de la valeur des résistances de mesure du courant (**Rsense**) directement sur les drivers. La valeur relevée est de **0,05 Ω**.
+- Calcul de la tension de référence à appliquer aux drivers à partir de la formule suivante :
+
+  `Imax = Vref / (8 × Rsense)`
+
+  Ce qui donne :
+
+  `Vref = Imax × 8 × Rsense`
+
+  Pour un courant cible de 0,9 A :
+
+  `Vref = 0,9 × 8 × 0,05 = 0,36 V`
+
+- Réglage de la tension Vref à **0,36 V**, correspondant à un courant cible de 0,9 A, inférieur à la limite de 1 A recommandée dans la documentation.
+
+<img src="../../assets/images/journal/2026-12-04/test-driver.jpg" alt="Driver moteur utilisé" width="400">
+
+*Driver moteur utilisé pour ajuster la tension de référence Vref.*
+
+- Installation et prise en main du logiciel **UGS (Universal Gcode Sender)** pour communiquer avec la carte Arduino et lui transmettre des commandes G-code.
+- Mise en place d'une première liaison de commande entre le logiciel UGS, la carte Arduino et les drivers des moteurs.
+
+## Pourquoi
+
+- **Commande des moteurs :** disposer d'un système permettant de contrôler avec précision les déplacements de la machine.
+- **Gestion du servomoteur :** préparer l'intégration d'un mécanisme supplémentaire, notamment pour assurer le déplacement ou le levage de la bille.
+- **Protection du matériel :** adapter le courant des drivers aux caractéristiques des moteurs afin de réduire les risques de surchauffe et de détérioration.
+- **Communication :** utiliser le G-code pour transmettre des instructions de déplacement à la machine depuis un ordinateur.
+- **Préparation des essais :** mettre en place une première configuration de commande avant de commencer les tests de déplacement sur le prototype.
+
+## Reste à faire
+
+- Contrôler le fonctionnement des moteurs avec les paramètres actuellement configurés.
+- Effectuer différents essais de déplacement à l'aide de commandes G-code envoyées depuis UGS.
+- Vérifier la précision et la régularité des mouvements.
+- Tester le pilotage du servomoteur avec GRBL-servo.
+- Ajuster les paramètres de GRBL, en particulier les vitesses et les accélérations.
+- Surveiller la température des moteurs et des drivers après plusieurs minutes de fonctionnement.
+- Réaliser les premiers tests de déplacement de la bille sur le plateau.
