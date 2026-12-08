@@ -22,9 +22,12 @@ title: Études et choix techniques
 
 | Solution étudiée | Source | Avantages | Inconvénients | Ce qu'on retient |
 |---|---|---|---|---|
-| Capteur de couleur TCS3200 | Projet Hackaday similaire | Simple, bien documenté | Sensible à la luminosité ambiante | À tester sous l'éclairage réel |
-| Tri par poids (balance) | Produit du commerce | Fiable, peu de composants | Ne distingue pas verre et plastique de même poids | Écarté : ne répond pas au besoin |
-| Vision par caméra | Forum robotique | Précis, flexible | Complexe à mettre en œuvre dans le délai | Écarté pour ce projet, piste pour une v2 |
+| Arduino | Projet  | Simple, bien documenté | Pas de connectivité Bluetooth et WIFI | Trouver une solution simple avec WIFI et BLE |
+| ESP32 | Projet microcontroleur | Bien documenté, puissant, WIFI, BLE | Logique 3,3 V et configuration parfois complexe | Bonne solution |
+| Sable Quartz fin | [INRAE](https://mots-agronomie.inrae.fr/index.php), [Siliskum](http://siliskum.com.tr/fr/kullanim-alanlari/kinetik-kumu/) | Granulométrie fine permettant d'obtenir des tracés détaillés, matériau modulable | Il peut etre trop mou | Solution intéressante à tester expérimentalement |
+| Sable Kinetic | Matéreil Makerspace | Bonne tenue de forme, matériau facilement manipulable | Texture trop compacte ; manque de souplesse et absence de marquage lors du passage de la bille | Solution écartée |
+| Aimant | [DATASHEET](https://www.aimant-boutique.fr/datasheets/SM-50x20-N_FR_01_Fiche-technique.pdf) https://www.supermagnete.fr/faq/Quels-sont-les-facteurs-qui-influent-sur-la-force-d-adherence-et-la-puissance-d-un-aimant | Puissant, compact | Peut etre trop puissant | A tester |
+
 
 ## Pré-étude de faisabilité
 
